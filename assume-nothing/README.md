@@ -1,6 +1,6 @@
 # assume-nothing
 
-A pre-implementation commitment gate for coding agents. Stops your AI coding assistant from confidently building the wrong thing by surfacing the load-bearing assumptions it would otherwise silently make — before it writes code.
+A pre-implementation commitment gate for coding agents. Stops your AI coding assistant from confidently building the wrong thing by surfacing the load-bearing assumptions it would otherwise silently make - before it writes code.
 
 ## Install
 
@@ -24,13 +24,13 @@ mkdir -p .cursor/rules && curl -sL https://raw.githubusercontent.com/mSolstice/F
 
 ## How it works
 
-Before committing to an implementation on a non-trivial task, the gate inspects the repo and conversation for existing answers, classifies every relevant decision as verified, reversible, or load-bearing, and stops to confirm only the load-bearing ones — three or fewer, by default. Reversible choices get a sensible default and no interruption.
+Before committing to an implementation on a non-trivial task, the gate inspects the repo and conversation for existing answers, classifies every relevant decision as verified, reversible, or load-bearing, and stops to confirm only the load-bearing ones - three or fewer, by default. Reversible choices get a sensible default and no interruption.
 
 ## Before / after
 
 **Request:** "add a rate limiter to the API." Repo: TypeScript service, Redis client installed, 12 Kubernetes replicas.
 
-**Without `assume-nothing`:** the agent picks a plausible design — say, an in-memory per-process counter — and starts writing code immediately. It looks reasonable in review. In production, the limit is effectively 12x too loose because each replica counts independently, and nobody notices until an abuse incident.
+**Without `assume-nothing`:** the agent picks a plausible design - say, an in-memory per-process counter - and starts writing code immediately. It looks reasonable in review. In production, the limit is effectively 12x too loose because each replica counts independently, and nobody notices until an abuse incident.
 
 **With `assume-nothing`:**
 
@@ -73,4 +73,4 @@ Full docs: [fixel-skills.vercel.app](https://fixel-skills.vercel.app/index.html)
 
 ## License
 
-MIT — see [LICENSE](../LICENSE).
+MIT - see [LICENSE](../LICENSE).

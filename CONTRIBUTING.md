@@ -7,7 +7,7 @@ Thanks for considering a contribution. This project has one rule that shapes eve
 ## Before you open a PR
 
 - A skill should fix exactly one repeatable agent failure mode. If your idea fixes two things, it's two skills.
-- Include a real before/after example — not hypothetical, an actual transcript or output showing the failure and the fix.
+- Include a real before/after example - not hypothetical, an actual transcript or output showing the failure and the fix.
 - Keep the skill's README to the same structure as existing skills: what failure, how it triggers, what it does, before/after, install command.
 
 ## Adding a new skill
@@ -20,7 +20,7 @@ Thanks for considering a contribution. This project has one rule that shapes eve
 
 ## Reporting a failure mode
 
-Don't have time to build the skill yourself? [Open an issue](https://github.com/mSolstice/Fixel-skills/issues) describing the failure you're seeing — include a transcript if you can. That's often more valuable than a half-built PR.
+Don't have time to build the skill yourself? [Open an issue](https://github.com/mSolstice/Fixel-skills/issues) describing the failure you're seeing - include a transcript if you can. That's often more valuable than a half-built PR.
 
 ## Code of conduct
 

@@ -1,6 +1,6 @@
 # context-defrag
 
-Creates a verified continuation checkpoint from a long Claude Code session, and resumes work cleanly in a fresh session from that checkpoint — before the noise makes the session hard to steer.
+Creates a verified continuation checkpoint from a long Claude Code session, and resumes work cleanly in a fresh session from that checkpoint - before the noise makes the session hard to steer.
 
 ## Install
 
@@ -28,9 +28,9 @@ Run `/defrag` before a long session gets hard to steer. It extracts the current 
 
 ## Before / after
 
-**Scenario:** a session that's been running for hours — migrated auth to JWT, touched 14 files, hit and resolved three unrelated bugs along the way. Context is bloated with stack traces and superseded approaches, and the session is getting hard to steer.
+**Scenario:** a session that's been running for hours - migrated auth to JWT, touched 14 files, hit and resolved three unrelated bugs along the way. Context is bloated with stack traces and superseded approaches, and the session is getting hard to steer.
 
-**Without `context-defrag`:** you run `/clear` to reclaim context. The real state — which files changed, why the token refresh approach was rejected, what's still blocked — goes with it. The next session re-reads the whole thread or re-explains from scratch, and sometimes re-litigates a decision that was already settled.
+**Without `context-defrag`:** you run `/clear` to reclaim context. The real state - which files changed, why the token refresh approach was rejected, what's still blocked - goes with it. The next session re-reads the whole thread or re-explains from scratch, and sometimes re-litigates a decision that was already settled.
 
 **With `context-defrag`:**
 
@@ -53,4 +53,4 @@ Full docs: [fixel-skills.vercel.app](https://fixel-skills.vercel.app/index.html)
 
 ## License
 
-MIT — see [LICENSE](../LICENSE).
+MIT - see [LICENSE](../LICENSE).

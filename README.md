@@ -1,8 +1,8 @@
 <div align="center">
 
-# Your AI agent fails in specific, repeatable ways. These skills fix one failure each — not a bloated toolkit.
+# Your AI agent fails in specific, repeatable ways. These skills fix one failure each - not a bloated toolkit.
 
-**Fixel Skills** — battle-tested skills for Claude Code, Cursor, and other AI coding agents. Each skill targets one exact failure mode and fixes it, nothing more.
+**Fixel Skills** - battle-tested skills for Claude Code, Cursor, and other AI coding agents. Each skill targets one exact failure mode and fixes it, nothing more.
 
 [![License](https://img.shields.io/github/license/mSolstice/Fixel-skills)](LICENSE)
 [![Latest Release](https://img.shields.io/github/v/release/mSolstice/Fixel-skills)](https://github.com/mSolstice/Fixel-skills/releases)
@@ -56,7 +56,7 @@ mkdir -p ~/.claude/skills/context-defrag && curl -sL https://raw.githubuserconte
 
 Full install commands for Codex and Cursor are on each skill's page below.
 
-> Coming soon: `npx fixel-skills add <skill-name>` — one command, any agent, no copy-pasting curl commands per platform.
+> Coming soon: `npx fixel-skills add <skill-name>` - one command, any agent, no copy-pasting curl commands per platform.
 
 ## Skills
 
@@ -65,18 +65,18 @@ Full install commands for Codex and Cursor are on each skill's page below.
 | [`assume-nothing`](./assume-nothing) | Agents guessing at ambiguous requirements instead of asking | ✅ Shipped |
 | [`context-defrag`](./context-defrag) | Context rot and lost state across long sessions | ✅ Shipped |
 | `api-truth` | Hallucinated methods, params, and endpoints that don't exist | 🚧 Building |
-| Image/video skills | TBD — catalogued, not yet started | 📋 Planned |
+| Image/video skills | TBD - catalogued, not yet started | 📋 Planned |
 
 Each skill folder has its own README with the exact failure it targets, how it triggers, and a real before/after example. See [Roadmap](#roadmap) for what's next.
 
 ## Roadmap
 
-- [ ] `api-truth` — verify identifiers against the real environment before asserting they exist
+- [ ] `api-truth` - verify identifiers against the real environment before asserting they exist
 - [ ] Image/video generation skills
-- [ ] `npx fixel-skills add <name>` — single install command across all agents
+- [ ] `npx fixel-skills add <name>` - single install command across all agents
 - [ ] More context-management skills
 
-Have a failure mode you want fixed? [Open an issue](https://github.com/mSolstice/Fixel-skills/issues) — public roadmap, and we build in the open.
+Have a failure mode you want fixed? [Open an issue](https://github.com/mSolstice/Fixel-skills/issues) - public roadmap, and we build in the open.
 
 ## Contributing
 
