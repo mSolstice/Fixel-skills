@@ -72,8 +72,6 @@ Each skill folder has its own README with the exact failure it targets, how it t
 ## Roadmap
 
 - [ ] `api-truth` - verify identifiers against the real environment before asserting they exist
-- [ ] Image/video generation skills
-- [ ] `npx fixel-skills add <name>` - single install command across all agents
 - [ ] More context-management skills
 
 Have a failure mode you want fixed? [Open an issue](https://github.com/mSolstice/Fixel-skills/issues) - public roadmap, and we build in the open.
