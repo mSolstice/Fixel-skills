@@ -7,6 +7,7 @@ Skills for AI coding agents (Claude Code, Codex, Cursor) that fix specific, name
 | Skill | What it stops | Install |
 |---|---|---|
 | [`assume-nothing`](./assume-nothing) | Your AI agent confidently building the wrong thing on an underspecified task | `curl -sL https://fixel.dev/s/assume-nothing -o SKILL.md` |
+| [`context-defrag`](./context-defrag) | A long session drifting into noisy, hard-to-steer context | `curl -sL https://raw.githubusercontent.com/mSolstice/Fixel-skills/main/context-defrag/SKILL.md -o SKILL.md` |
 
 More skills land here as they ship. See [fixel.dev](https://fixel.dev) for the full studio and docs.
 
