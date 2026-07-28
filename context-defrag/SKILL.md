@@ -1,6 +1,6 @@
 ---
 name: context-defrag
-description: Creates a verified continuation checkpoint from a long Claude Code session, and resumes work cleanly in a fresh session from that checkpoint. Use when a session has grown long, noisy, or hard to steer, or when the user runs /defrag or /defrag-resume.
+description: Creates a verified continuation checkpoint from a long Claude Code session, resumes work cleanly in a fresh session from that checkpoint, and self-assesses context health along the way. Use when a session has grown long, noisy, or hard to steer, or when the user runs /defrag, /defrag-resume, or /context-health.
 ---
 
 # Context-Defrag
@@ -76,6 +76,41 @@ When the user runs `/defrag-resume`:
    - Is there uncommitted work in the repo that the checkpoint doesn't account for?
 3. If drift is detected, say so plainly before proceeding: state what changed and let the user decide whether to continue, re-run `/defrag` first, or investigate.
 4. If the checkpoint still holds, summarize the objective, decisions, and next action back to the user in a few lines, then proceed directly to the next action. Don't make the user re-explain what they were doing.
+
+## Context health
+
+There is no background process watching the session, so this works by self-assessment: periodically check the session against the signals below, and only speak up when it's worth interrupting.
+
+**When to check**: roughly every 10 to 15 exchanges, and any time the user asks directly (see `/context-health` below). Don't check on every single turn, that's noise, not signal.
+
+**Signals to weigh**:
+- Exchanges since the last checkpoint (or since session start if none exists yet).
+- Number of distinct files touched or discussed.
+- Repeated debugging loops or re-explanations of the same thing.
+- Volume of raw tool output (logs, stack traces, file dumps) sitting in recent turns.
+- Whether the stated objective has visibly drifted from where the session started.
+
+**States**, roughly:
+- **Healthy**: early in the session, one clear objective, little to no repetition.
+- **Growing**: several files touched, a few tool calls piling up, still coherent.
+- **Defrag Recommended**: real repetition (the same bug debugged more than once, the same explanation given twice), or a large volume of tool output, or it's been a while since the last checkpoint.
+- **Critical**: multiple compounding signals at once, e.g. heavy repetition and drift and no checkpoint yet. At this point, proactively suggest `/defrag` rather than waiting to be asked.
+
+**How to surface it**: when the state is Defrag Recommended or Critical, add a single short line to the end of your normal response, don't write a paragraph about it and don't interrupt the actual answer. For example:
+
+```
+context: DEFRAG RECOMMENDED · consider /defrag before continuing
+```
+
+Stay silent for Healthy and Growing, constant status updates are worse than none. Don't repeat the same notice again within the next few exchanges if the user hasn't acted on it, once is enough until something changes.
+
+## `/context-health`
+
+When the user runs `/context-health`, assess the session against the signals above right now and reply with just the state and a one-line reason, nothing else:
+
+```
+context: GROWING · 4 files touched, no repetition yet, no checkpoint this session
+```
 
 ## What this skill must never do
 
